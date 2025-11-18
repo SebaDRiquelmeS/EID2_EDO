@@ -1,0 +1,31 @@
+import numpy as np
+import matplotlib.pyplot as plt
+
+# Parámetros
+alpha = 0.002
+S0 = 999
+I0 = 1
+
+# Dominio temporal
+t = np.linspace(0, 40, 400)
+
+# Soluciones analíticas
+S = S0 * np.exp(-alpha * t)
+I = I0 + S0 * (1 - np.exp(-alpha * t))
+
+# Gráficas
+plt.plot(t, S)
+plt.title("Modelo Lineal S(t)")
+plt.xlabel("Tiempo")
+plt.ylabel("Susceptibles")
+plt.grid()
+plt.savefig("lineal_S.png")
+plt.clf()
+
+plt.plot(t, I)
+plt.title("Modelo Lineal I(t)")
+plt.xlabel("Tiempo")
+plt.ylabel("Infectados")
+plt.grid()
+plt.savefig("lineal_I.png")
+plt.clf()
